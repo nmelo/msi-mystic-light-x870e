@@ -1,0 +1,7 @@
+[Unit]
+Description=Turn off RGB lights (DRAM + ARGB fans)
+
+[Service]
+Type=oneshot
+# OpenRGB for DRAM (devices 0 and 1), then custom script for ARGB fans
+ExecStart=/bin/bash -c '/usr/bin/openrgb --noautoconnect -d 0 -c 000000 -d 1 -c 000000 2>/dev/null; /usr/bin/python3 /usr/local/bin/set_fan_rgb.py 0 0 0'
